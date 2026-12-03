@@ -895,7 +895,7 @@ src="https://www.facebook.com/tr?id=1358640082651240&ev=PageView&noscript=1"
         <div class="vl-tim">
           <label class="lb" for="vlTim" data-en="Search" data-zh="搜索" data-vi="Tìm váy">Search</label>
           <span class="o"><input id="vlTim" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Mã váy hoặc kiểu: mini, ren, đuôi cá…" data-ph-en="Code or style: mini dress, lace, mermaid…" data-ph-zh="编号或款式：短款、蕾丝、鱼尾…"><button type="button" class="xoa" id="vlTimXoa" aria-label="Xoá" hidden>×</button></span>
-          <div class="vl-goiy" id="vlGoiY"><button type="button" data-q="mini" data-en="Mini dress" data-zh="短款" data-vi="Váy ngắn · Mini">Mini dress</button><button type="button" data-q="lace" data-en="Lace" data-zh="蕾丝" data-vi="Ren">Lace</button><button type="button" data-q="mermaid" data-en="Mermaid" data-zh="鱼尾" data-vi="Đuôi cá">Mermaid</button><button type="button" data-q="a-line" data-en="A-line" data-zh="A字型" data-vi="Chữ A">A-line</button><button type="button" data-q="ball gown" data-en="Ball gown" data-zh="大蓬裙" data-vi="Bồng xoè">Ball gown</button><button type="button" data-q="off-shoulder" data-en="Off-shoulder" data-zh="露肩" data-vi="Trễ vai">Off-shoulder</button><button type="button" data-q="corset" data-en="Corset" data-zh="紧身胸衣" data-vi="Corset">Corset</button><button type="button" data-q="beaded" data-en="Beaded" data-zh="钉珠" data-vi="Đính đá">Beaded</button><button type="button" data-q="long sleeves" data-en="Long sleeves" data-zh="长袖" data-vi="Tay dài">Long sleeves</button><button type="button" data-q="slit" data-en="Slit" data-zh="开衩" data-vi="Xẻ tà">Slit</button></div>
+          <div class="vl-goiy" id="vlGoiY"><button type="button" data-q="lace" data-en="Lace" data-zh="蕾丝" data-vi="Ren">Lace</button><button type="button" data-q="off-shoulder" data-en="Off-shoulder" data-zh="露肩" data-vi="Trễ vai">Off-shoulder</button><button type="button" data-q="beaded" data-en="Beaded" data-zh="钉珠" data-vi="Đính đá">Beaded</button><button type="button" data-q="long sleeves" data-en="Long sleeves" data-zh="长袖" data-vi="Tay dài">Long sleeves</button><button type="button" data-q="slit" data-en="Slit" data-zh="开衩" data-vi="Xẻ tà">Slit</button></div>
         </div>
         <div class="vl-nhom">
           <span class="lb" data-en="Offer" data-zh="优惠" data-vi="Ưu đãi">Offer</span>
@@ -5124,3 +5124,59 @@ setLang(saved);
 <script src="gio-hang.js?v=3"></script>
 <script src="uu-dai-500.js?v=4"></script>
 <script src="uu-dai-100.js?v=c1ee1d85" defer></script>
+<!-- loc-0312 -->
+<style>
+  html.vwg .vl-nhom:has(button[data-loai="coso"]){display:none!important}
+  .vl-bang .vl-bang-dau,.vl-bang .vl-bang-cuoi,.vl-man{display:none}
+  @media (max-width:760px){
+    .vl-loc{align-items:center!important}
+    .vl-tim{display:contents!important}
+    .vl-tim .o{order:1;flex:1 1 0;min-width:0;height:44px;display:flex;align-items:center}
+    .vl-tim .o input{height:44px;box-sizing:border-box}
+    .vl-nut-loc{order:2!important;height:44px;align-self:center}
+    .vl-goiy{order:3;flex:1 1 100%;display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:8px;margin:0!important}
+    .vl-man{position:fixed;inset:0;z-index:390;background:rgba(0,0,0,.4)}
+    .vl-man.mo{display:block}
+    .vl-bang{display:none;position:fixed;left:0;right:0;bottom:0;z-index:400;max-height:85vh;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:0 18px}
+    .vl-bang.mo{display:flex;flex-direction:column}
+    .vl-bang .vl-bang-dau{display:flex;justify-content:space-between;align-items:center;order:0;position:sticky;top:0;background:#fff;padding:14px 0 6px;z-index:2;font-family:var(--sans);font-size:15px}
+    .vl-bang .vl-bang-dau button{border:0;background:none;font-size:22px;padding:4px 8px;color:var(--ink)}
+    .vl-bang .vl-nhom{display:flex;flex-wrap:wrap!important;overflow:visible!important;gap:8px!important;margin:10px 0 0!important;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important;order:6}
+    .vl-bang .vl-nhom .lb{position:static!important;width:100%!important;background:none!important}
+    .vl-bang .vl-nhom:has([data-loai="dang"]){order:1}
+    .vl-bang .vl-nhom:has([data-loai="gia"]){order:2}
+    .vl-bang .vl-nhom:has([data-loai="kin"]){order:3}
+    .vl-bang .vl-nhom:has([data-loai="sale"]){order:4}
+    .vl-bang .vl-nhom:has([data-loai="mood"]){order:5}
+    .vl-bang .vl-bang-cuoi{display:flex;gap:10px;order:9;position:sticky;bottom:0;background:#fff;padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+    .vl-bang .vl-bang-cuoi button{border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:#fff;color:var(--ink)}
+    .vl-bang .vl-bang-cuoi .xem{flex:1;background:var(--ink);color:#fff}
+  }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var loc=document.getElementById('vlLoc'), nut=document.getElementById('vlNutLoc'); if(!loc||!nut) return;
+  var nhom=[].slice.call(loc.querySelectorAll('.vl-nhom'));
+  var bang=document.createElement('div'); bang.className='vl-bang';
+  bang.innerHTML='<div class="vl-bang-dau"><b></b><button type="button" aria-label="Close">×</button></div><div class="vl-bang-cuoi"><button type="button" class="xoa"></button><button type="button" class="xem"></button></div>';
+  var man=document.createElement('div'); man.className='vl-man'; document.body.appendChild(man); document.body.appendChild(bang);
+  var cuoi=bang.querySelector('.vl-bang-cuoi'), mq=matchMedia('(max-width:760px)');
+  function chu(){
+    var l=document.documentElement.lang||'', vi=l.indexOf('vi')===0, zh=l.indexOf('zh')===0;
+    var kq=(document.getElementById('vlKQ')||{}).textContent||'';
+    bang.querySelector('b').textContent=vi?'Bộ lọc':zh?'筛选':'Filter';
+    bang.querySelector('.xoa').textContent=vi?'Xoá':zh?'清除':'Clear';
+    bang.querySelector('.xem').textContent=(vi?'Xem ':zh?'查看 ':'Show ')+(kq||(vi?'váy':zh?'婚纱':'dresses'));
+  }
+  function dat(mo){ bang.classList.toggle('mo',mo); man.classList.toggle('mo',mo); loc.classList.toggle('mo',mo); nut.setAttribute('aria-expanded',mo); document.body.style.overflow=mo?'hidden':''; if(mo) chu(); }
+  function xep(){ nhom.forEach(function(n){ if(mq.matches) bang.insertBefore(n,cuoi); else loc.appendChild(n); }); if(!mq.matches) dat(false); }
+  xep(); mq.addEventListener('change',xep);
+  nut.addEventListener('click',function(){ if(mq.matches) setTimeout(function(){ dat(loc.classList.contains('mo')); },0); });
+  man.addEventListener('click',function(){dat(false)});
+  bang.querySelector('.vl-bang-dau button').addEventListener('click',function(){dat(false)});
+  bang.querySelector('.xem').addEventListener('click',function(){dat(false); loc.scrollIntoView({block:'start'});});
+  bang.querySelector('.xoa').addEventListener('click',function(){ bang.querySelectorAll('button[data-v=""]').forEach(function(b){b.click()}); chu(); });
+  bang.addEventListener('click',function(e){ if(e.target.closest('.vl-nhom')) setTimeout(chu,60); });
+});
+</script>
+<!-- /loc-0312 -->
