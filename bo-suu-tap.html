@@ -5179,3 +5179,72 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <!-- /loc-0312 -->
+<!-- loc-0312b -->
+<style>
+  @media (max-width:760px){
+    .vl-bang.vl-bang button[data-v=""]{display:none!important}
+    .vl-bang.vl-bang>*{flex-shrink:0}
+    .vl-bang.vl-bang .vl-nhom{margin:0!important;align-items:center}
+    .vl-bang.vl-bang .vl-nhom button{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:var(--ink)}
+    .vl-bang.vl-bang .vl-nhom .lb{text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important;padding:0!important}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="dang"]){order:1;display:grid!important;grid-template-columns:repeat(4,1fr);gap:7px!important;margin-bottom:12px!important}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="dang"]) .lb,.vl-bang.vl-bang .vl-nhom:has([data-loai="gia"]) .lb{grid-column:1/-1;font-family:var(--serif);font-size:18px!important;margin:8px 0 2px}
+    .vl-bang.vl-bang [data-loai="dang"]{display:flex;flex-direction:column;align-items:center;border-radius:40px 40px 14px 14px!important;padding:8px 0 7px!important;font-size:12px!important;white-space:nowrap;background:#fff}
+    .vl-bang.vl-bang [data-loai="dang"]::before{content:"";width:56px;height:86px;background:center/contain no-repeat;margin-bottom:5px}
+    .vl-bang.vl-bang [data-loai="dang"]::after{content:attr(data-so);font-size:10px;color:#99918a;font-weight:400;margin-top:2px}
+    .vl-bang.vl-bang [data-loai="dang"][aria-current="true"]{border:1.5px solid #5a222c!important;background:#f8f1f1!important;color:#5a222c;font-weight:600}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="gia"]){order:2;display:grid;grid-template-columns:1fr 1fr;gap:8px!important;margin-bottom:12px!important}
+    html:not(.vwg) .vl-bang.vl-bang .vl-gia,html:not(.co-gia) .vl-bang.vl-bang .vl-gia{display:none!important}
+    .vl-bang.vl-bang [data-loai="gia"][aria-current="true"]{background:#f8f1f1!important;border-color:#5a222c!important;color:#5a222c}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="sale"]),.vl-bang.vl-bang .vl-nhom:has([data-loai="kin"]),.vl-bang.vl-bang .vl-nhom:has([data-loai="mood"]),.vl-bang.vl-bang .vl-nhom:has([data-loai="coso"]){border-top:1px solid #eee9e3}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="sale"]){order:3}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="kin"]){order:4}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="mood"]){order:5}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="coso"]){order:6}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="sale"]) .lb,.vl-bang.vl-bang .vl-nhom:has([data-loai="kin"]) .lb{display:none!important}
+    .vl-bang.vl-bang [data-loai="sale"][data-v="1"],.vl-bang.vl-bang [data-loai="kin"][data-v="1"]{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;border:0!important;background:none!important;padding:11px 0!important;font-size:14px!important}
+    .vl-bang.vl-bang [data-loai="sale"][data-v="1"]{color:#5a222c;font-weight:600}
+    .vl-bang.vl-bang [data-loai="sale"][data-v="1"]::after,.vl-bang.vl-bang [data-loai="kin"][data-v="1"]::after{content:"";width:38px;height:22px;border-radius:99px;background:radial-gradient(circle at 11px 11px,#fff 9px,#ddd7d0 9.5px)}
+    .vl-bang.vl-bang [data-loai="sale"][data-v="1"][aria-current="true"]::after,.vl-bang.vl-bang [data-loai="kin"][data-v="1"][aria-current="true"]::after{background:radial-gradient(circle at 27px 11px,#fff 9px,#5a222c 9.5px)}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="mood"]) .lb,.vl-bang.vl-bang .vl-nhom:has([data-loai="coso"]) .lb{display:flex!important;justify-content:space-between;align-items:center;font-size:14px!important;padding:13px 0!important;cursor:pointer}
+    .vl-bang.vl-bang .vl-nhom .lb[data-gt]::after{content:attr(data-gt) "  ›";color:#99918a;font-size:12.5px}
+    .vl-bang.vl-bang .vl-nhom:has([data-loai="mood"]):not(.xo) button,.vl-bang.vl-bang .vl-nhom:has([data-loai="coso"]):not(.xo) button{display:none!important}
+    .vl-bang.vl-bang .vl-nhom.xo{padding-bottom:10px!important}
+    .vl-bang.vl-bang [data-loai="dang"][data-v="a-line"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%231c1a18%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20viewBox%3D%220%200%2064%20100%22%3E%3Cpath%20fill%3D%22%23faf7f3%22%20stroke-width%3D%221.1%22%20d%3D%22M23%2014c3-5%208-4%209%200c1-4%206-5%209%200C40%2024%2038%2031%2037%2037C42%2055%2051%2076%2058%2093C45%2098%2019%2098%206%2093C13%2076%2022%2055%2027%2037C26%2031%2024%2024%2023%2014Z%22/%3E%3Cpath%20stroke-width%3D%22.6%22%20opacity%3D%22.5%22%20d%3D%22M27%2037q5%203%2010%200M30%2041C27%2060%2021%2078%2018%2094M34%2041C37%2060%2040%2078%2042%2095M32%2052C31%2068%2030%2082%2030%2096%22/%3E%3C/svg%3E")}
+    .vl-bang.vl-bang [data-loai="dang"][data-v="a-line"][aria-current="true"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%235a222c%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20viewBox%3D%220%200%2064%20100%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20stroke-width%3D%221.1%22%20d%3D%22M23%2014c3-5%208-4%209%200c1-4%206-5%209%200C40%2024%2038%2031%2037%2037C42%2055%2051%2076%2058%2093C45%2098%2019%2098%206%2093C13%2076%2022%2055%2027%2037C26%2031%2024%2024%2023%2014Z%22/%3E%3Cpath%20stroke-width%3D%22.6%22%20opacity%3D%22.5%22%20d%3D%22M27%2037q5%203%2010%200M30%2041C27%2060%2021%2078%2018%2094M34%2041C37%2060%2040%2078%2042%2095M32%2052C31%2068%2030%2082%2030%2096%22/%3E%3C/svg%3E")}
+    .vl-bang.vl-bang [data-loai="dang"][data-v="mermaid"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%231c1a18%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20viewBox%3D%220%200%2064%20100%22%3E%3Cpath%20fill%3D%22%23faf7f3%22%20stroke-width%3D%221.1%22%20d%3D%22M23%2014c3-5%208-4%209%200c1-4%206-5%209%200C40%2024%2037%2030%2036%2036C36%2042%2042%2046%2041%2054C40%2062%2036%2066%2037%2073C39%2082%2047%2089%2057%2093C43%2099%2021%2099%207%2093C17%2089%2025%2082%2027%2073C28%2066%2024%2062%2023%2054C22%2046%2028%2042%2028%2036C27%2030%2024%2024%2023%2014Z%22/%3E%3Cpath%20stroke-width%3D%22.6%22%20opacity%3D%22.5%22%20d%3D%22M28%2036q4%203%208%200M27%2073q6%204%2010%200M30%2077C28%2085%2023%2091%2018%2094M34%2077C36%2085%2041%2091%2046%2094M32%2079V96%22/%3E%3C/svg%3E")}
+    .vl-bang.vl-bang [data-loai="dang"][data-v="mermaid"][aria-current="true"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%235a222c%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20viewBox%3D%220%200%2064%20100%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20stroke-width%3D%221.1%22%20d%3D%22M23%2014c3-5%208-4%209%200c1-4%206-5%209%200C40%2024%2037%2030%2036%2036C36%2042%2042%2046%2041%2054C40%2062%2036%2066%2037%2073C39%2082%2047%2089%2057%2093C43%2099%2021%2099%207%2093C17%2089%2025%2082%2027%2073C28%2066%2024%2062%2023%2054C22%2046%2028%2042%2028%2036C27%2030%2024%2024%2023%2014Z%22/%3E%3Cpath%20stroke-width%3D%22.6%22%20opacity%3D%22.5%22%20d%3D%22M28%2036q4%203%208%200M27%2073q6%204%2010%200M30%2077C28%2085%2023%2091%2018%2094M34%2077C36%2085%2041%2091%2046%2094M32%2079V96%22/%3E%3C/svg%3E")}
+    .vl-bang.vl-bang [data-loai="dang"][data-v="ballgown"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%231c1a18%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20viewBox%3D%220%200%2064%20100%22%3E%3Cpath%20fill%3D%22%23faf7f3%22%20stroke-width%3D%221.1%22%20d%3D%22M23%2014c3-5%208-4%209%200c1-4%206-5%209%200C40%2024%2038%2031%2037%2037C52%2042%2062%2068%2062%2091C46%2099%2018%2099%202%2091C2%2068%2012%2042%2027%2037C26%2031%2024%2024%2023%2014Z%22/%3E%3Cpath%20stroke-width%3D%22.6%22%20opacity%3D%22.5%22%20d%3D%22M27%2037q5%203%2010%200M29%2040C18%2052%2013%2072%2014%2093M35%2040C46%2052%2051%2072%2050%2093M31%2042C28%2060%2025%2078%2027%2095M33%2042C36%2060%2039%2078%2037%2095%22/%3E%3C/svg%3E")}
+    .vl-bang.vl-bang [data-loai="dang"][data-v="ballgown"][aria-current="true"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%235a222c%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20viewBox%3D%220%200%2064%20100%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20stroke-width%3D%221.1%22%20d%3D%22M23%2014c3-5%208-4%209%200c1-4%206-5%209%200C40%2024%2038%2031%2037%2037C52%2042%2062%2068%2062%2091C46%2099%2018%2099%202%2091C2%2068%2012%2042%2027%2037C26%2031%2024%2024%2023%2014Z%22/%3E%3Cpath%20stroke-width%3D%22.6%22%20opacity%3D%22.5%22%20d%3D%22M27%2037q5%203%2010%200M29%2040C18%2052%2013%2072%2014%2093M35%2040C46%2052%2051%2072%2050%2093M31%2042C28%2060%2025%2078%2027%2095M33%2042C36%2060%2039%2078%2037%2095%22/%3E%3C/svg%3E")}
+    .vl-bang.vl-bang [data-loai="dang"][data-v="mini"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%231c1a18%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20viewBox%3D%220%200%2064%20100%22%3E%3Cpath%20fill%3D%22%23faf7f3%22%20stroke-width%3D%221.1%22%20d%3D%22M23%2014c3-5%208-4%209%200c1-4%206-5%209%200C40%2024%2038%2031%2037%2037C41%2044%2045%2052%2048%2060C39%2065%2025%2065%2016%2060C19%2052%2023%2044%2027%2037C26%2031%2024%2024%2023%2014Z%22/%3E%3Cpath%20stroke-width%3D%22.6%22%20opacity%3D%22.5%22%20d%3D%22M27%2037q5%203%2010%200M30%2042C28%2050%2025%2057%2024%2062M34%2042C36%2050%2039%2057%2040%2062%22/%3E%3C/svg%3E")}
+    .vl-bang.vl-bang [data-loai="dang"][data-v="mini"][aria-current="true"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%235a222c%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20viewBox%3D%220%200%2064%20100%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20stroke-width%3D%221.1%22%20d%3D%22M23%2014c3-5%208-4%209%200c1-4%206-5%209%200C40%2024%2038%2031%2037%2037C41%2044%2045%2052%2048%2060C39%2065%2025%2065%2016%2060C19%2052%2023%2044%2027%2037C26%2031%2024%2024%2023%2014Z%22/%3E%3Cpath%20stroke-width%3D%22.6%22%20opacity%3D%22.5%22%20d%3D%22M27%2037q5%203%2010%200M30%2042C28%2050%2025%2057%2024%2062M34%2042C36%2050%2039%2057%2040%2062%22/%3E%3C/svg%3E")}
+  }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bang=document.querySelector('.vl-bang'); if(!bang) return;
+  function nhom(l){ var b=document.querySelector('.vl-nhom button[data-loai="'+l+'"]'); return b&&b.parentElement; }
+  ['a-line','mermaid','ballgown','mini'].forEach(function(k){
+    var b=document.querySelector('.vl-nhom button[data-loai="dang"][data-v="'+k+'"]'), n=document.querySelectorAll('#vlGrid [data-dang="'+k+'"]').length;
+    if(b&&n) b.dataset.so=n;
+  });
+  function giaTri(){
+    var vi=(document.documentElement.lang||'').indexOf('vi')===0, zh=(document.documentElement.lang||'').indexOf('zh')===0;
+    ['mood','coso'].forEach(function(l){
+      var g=nhom(l); if(!g) return;
+      var c=g.querySelector('button[aria-current="true"]'), lb=g.querySelector('.lb');
+      var v=c&&c.dataset.v ? c.textContent : (vi?'Tất cả':zh?'全部':'Any');
+      if(lb) lb.setAttribute('data-gt',v);
+    });
+  }
+  bang.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-loai]');
+    if(b && b.dataset.v && b.getAttribute('aria-current')==='true'){ e.stopPropagation(); b.parentElement.querySelector('button[data-v=""]').click(); }
+    var lb=e.target.closest('.vl-nhom .lb'); if(lb && lb.hasAttribute('data-gt')) lb.parentElement.classList.toggle('xo');
+    setTimeout(function(){giaTri(); var x=bang.querySelector('.xem'), k=document.getElementById('vlKQ'); if(x&&k&&k.textContent) x.textContent=x.textContent.replace(/\d+.*/,k.textContent);},80);
+  },true);
+  var nut=document.getElementById('vlNutLoc'); if(nut) nut.addEventListener('click',function(){setTimeout(giaTri,30)});
+  giaTri();
+});
+</script>
+<!-- /loc-0312b -->
