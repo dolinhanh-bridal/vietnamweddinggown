@@ -4819,7 +4819,7 @@ setLang(saved);
   if(new URLSearchParams(location.search).get('sale')){ const bs=document.querySelector('.vl-nhom button[data-loai="sale"][data-v="1"]'); if(bs) bs.click(); }
   /* link gửi khách: bo-suu-tap.html?modest=1 → mở sẵn lọc váy kín đáo, tay dài · cổ cao (14/10/2026) */
   if(new URLSearchParams(location.search).get('modest')){ const bk=document.querySelector('.vl-nhom button[data-loai="kin"][data-v="1"]'); if(bk) bk.click(); }
-  if(new URLSearchParams(location.search).get('dang')){ const bd=document.querySelector('.vl-nhom button[data-loai="dang"][data-v="'+new URLSearchParams(location.search).get('dang')+'"]'); if(bd) bd.click(); } /* link gửi khách: bo-suu-tap.html?dang=mini */
+  if(new URLSearchParams(location.search).get('dang')){ const bd=document.querySelector('.vl-nhom button[data-loai="dang"][data-v="'+new URLSearchParams(location.search).get('dang')+'"]'); if(bd){ bd.click(); const tc=document.getElementById('vlTatCa'); if(tc) tc.click(); setTimeout(()=>{ const g=document.getElementById('vlGrid'); if(g) scrollTo(0,g.getBoundingClientRect().top+scrollY-100); },700); } } /* link gửi khách: bo-suu-tap.html?dang=mini — lọc + hiện hết + cuộn tới váy */
 
   /* 31/10/2026 chị Linh: dưới mỗi váy (CHỈ vietnamweddinggown) dòng hỏi thêm thông tin → WhatsApp kèm mã váy */
   G.querySelectorAll("figure").forEach(function(f){
