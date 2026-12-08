@@ -152,7 +152,7 @@
   var NEN = el("div", "gh-nen"); NEN.hidden = true;
   var NGAN = el("aside", "gh-ngan"); NGAN.setAttribute("role", "dialog"); NGAN.setAttribute("aria-modal", "true"); NGAN.setAttribute("aria-labelledby", "ghTieuDe");
   NGAN.innerHTML = '<div class="gh-dau"><div><h2 id="ghTieuDe"></h2><span class="gh-phu"></span></div><button type="button" class="gh-dong">×</button></div>'
-    + '<ul class="gh-ds"></ul><div class="gh-trong"><b></b><p></p><a class="gh-phu-nut" href="bo-suu-tap.html"></a></div><div class="gh-cuoi"></div>';
+    + '<ul class="gh-ds"></ul><div class="gh-trong"><b></b><p></p><a class="gh-phu-nut" href="collection.html"></a></div><div class="gh-cuoi"></div>';
   NEN.appendChild(NGAN); document.body.appendChild(NEN);
   var DS = NGAN.querySelector(".gh-ds"), TRONG = NGAN.querySelector(".gh-trong"), CUOI = NGAN.querySelector(".gh-cuoi");
   NGAN.querySelector(".gh-dong").addEventListener("click", dongNgan);
@@ -185,7 +185,7 @@
   addEventListener("keydown", function(e){ if(moRa && e.key === "Escape"){ e.stopImmediatePropagation(); dongNgan(); } }, true);
 
   function linkDatLich(cls, chu, ds, coso){
-    var a = el("a", cls, chu); a.href = "gui-yeu-cau.html"; a.dataset.ms = ds != null ? ds : dsMs(); if(coso) a.dataset.coso = coso;
+    var a = el("a", cls, chu); a.href = "book-a-fitting.html"; a.dataset.ms = ds != null ? ds : dsMs(); if(coso) a.dataset.coso = coso;
     a.addEventListener("click", function(e){
       var f = !document.getElementById("popNen") && document.getElementById("fmHen");  /* trang Gửi yêu cầu: form nằm ngay trên trang */
       if(f){ e.preventDefault(); dongNgan(function(){ var hd = document.getElementById("hd"), cao = hd ? hd.getBoundingClientRect().height : 0;
@@ -211,7 +211,7 @@
       var g = cs(m) || "ca2";
       if(coChia && g !== truoc){ truoc = g; var h = el("li", "gh-cs", t(g) + " (" + NH[g].length + ")"); DS.appendChild(h); }
       var li = el("li", "gh-mon"), so = (m.ms.match(/\d+/) || [""])[0];
-      var anh = el("a", "anh"); anh.href = "bo-suu-tap.html?ms=" + so; anh.setAttribute("aria-label", m.ms);
+      var anh = el("a", "anh"); anh.href = "collection.html?gown=" + so; anh.setAttribute("aria-label", m.ms);
       if(m.anh) anh.style.backgroundImage = "url('" + m.anh.replace(/'/g, "%27") + "')";
       var giua = el("div"), ten = el("a", "nm", m.ms); ten.href = anh.href;
       giua.appendChild(ten);
@@ -291,7 +291,7 @@
       if(sl){ for(var i = 0; i < sl.options.length; i++){ if(sl.options[i].value.toLowerCase().indexOf(a0.dataset.coso) === 0){ sl.selectedIndex = i; break; } } } }
   }, true);
   document.addEventListener("click", function(e){
-    var a = e.target.closest && e.target.closest('a[href$="gui-yeu-cau.html"], a[href*="gui-yeu-cau.html#"]');
+    var a = e.target.closest && e.target.closest('a[href$="book-a-fitting.html"], a[href*="book-a-fitting.html#"]');
     if(!a || a.closest(".gh-ngan")) return;
     if(a.dataset.ghTu === "1" || !a.hasAttribute("data-ms")){ var d = dsMs(); if(d){ a.dataset.ms = d; a.dataset.ghTu = "1"; } else if(a.dataset.ghTu === "1"){ a.removeAttribute("data-ms"); } }
   }, true);

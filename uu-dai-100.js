@@ -331,7 +331,7 @@
     if(BANG || dangDoc) return;
     if(document.getElementById("vlGrid")){ BANG = docBang(document); return; }
     dangDoc = true;
-    fetch("bo-suu-tap.html").then(function(r){ return r.text(); })
+    fetch("collection.html").then(function(r){ return r.text(); })
       .then(function(t){ BANG = docBang(new DOMParser().parseFromString(t, "text/html")); })
       .catch(function(){ BANG = {}; })
       .then(function(){ dangDoc = false; giaMs(); if(!d(".uu-buoc2").hidden) veB2(); });

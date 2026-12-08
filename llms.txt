@@ -13,13 +13,13 @@
 - Payment: bank transfer to our account in Vietnam (Wise, SWIFT or Remitly)
 
 ## Pages
-- [Collection with prices](https://vietnamweddinggown.com/bo-suu-tap.html): every gown with its silhouette and price
+- [Collection with prices](https://vietnamweddinggown.com/collection.html): every gown with its silhouette and price
 - [Buy a wedding dress in Vietnam](https://vietnamweddinggown.com/wedding-dress-vietnam.html): ready to wear or made to measure, modest gowns, how it works from overseas, FAQ
 - [Made-to-measure wedding dress ordered online](https://vietnamweddinggown.com/made-to-measure.html): 7 steps, payments, measuring guide
-- [Handbook](https://vietnamweddinggown.com/cam-nang.html): questions brides ask before choosing a dress
-- [Our brides](https://vietnamweddinggown.com/co-dau.html): real brides and their feedback
-- [Book a fitting](https://vietnamweddinggown.com/gui-yeu-cau.html): private fitting in Hanoi or Ho Chi Minh City, or a video fitting on WhatsApp
-- [About](https://vietnamweddinggown.com/gioi-thieu.html)
+- [Handbook](https://vietnamweddinggown.com/handbook.html): questions brides ask before choosing a dress
+- [Our brides](https://vietnamweddinggown.com/brides.html): real brides and their feedback
+- [Book a fitting](https://vietnamweddinggown.com/book-a-fitting.html): private fitting in Hanoi or Ho Chi Minh City, or a video fitting on WhatsApp
+- [About](https://vietnamweddinggown.com/about.html)
 
 ## Elsewhere
 - [Wedding veils — Vietnam Wedding Veil](https://vietnamweddingveil.com/): lace, cathedral and name-embroidered veils

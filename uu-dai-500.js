@@ -101,7 +101,7 @@
       '<p class="u5-tin"></p>' +
       '<p class="u5-chep">Bấm nút dưới để gửi tin này cho Dolinhanh</p>' +
       '<a class="u5-nut u5-zalo" href="' + ZALO + '" target="_blank" rel="noopener">Gửi mã qua Zalo</a>' +
-      '<a class="u5-nut vien" href="gui-yeu-cau.html">Đặt lịch thử váy</a>' +
+      '<a class="u5-nut vien" href="book-a-fitting.html">Đặt lịch thử váy</a>' +
     '</div>';
   var nhan = document.createElement("button");
   nhan.type = "button"; nhan.className = "u5-nhan"; nhan.hidden = true;
