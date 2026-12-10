@@ -5013,13 +5013,13 @@ setLang(saved);
     <div class="pop-xong" id="popXong">
       <style>.pop-loi{margin-top:12px;font-size:15px;line-height:1.75}.pop-loi a{white-space:nowrap;color:#9B6B5F;font-weight:600;text-decoration:underline;text-underline-offset:3px}.pop-phu{margin-top:18px}.pop:has(.pop-xong.hien)>p{display:none}</style>
       <p class="say" style="max-width:30ch" data-en="Thank you for booking with Dolinhanh 💕" data-zh="感谢您预约 Dolinhanh 💕" data-vi="Cảm ơn quý khách đã đặt lịch với Dolinhanh 💕">Thank you for booking with Dolinhanh 💕</p>
-      <p class="pop-loi"><span class="chi-viet" data-en="Kindly send us a quick message so we can hold your fitting:" data-zh="请给我们发个消息，以便为您保留试纱时间：" data-vi="Quý khách vui lòng nhắn lại để Dolinhanh giữ lịch cho mình nhé:">Kindly send us a quick message so we can hold your fitting:</span><span class="chi-ngoai" data-en="Kindly send us a quick message so we can hold your fitting:" data-zh="请给我们发个消息，以便为您保留试纱时间：" data-vi="Quý khách vui lòng nhắn lại để Dolinhanh giữ lịch cho mình nhé:">Kindly send us a quick message so we can hold your fitting:</span> <a class="chi-viet" id="p-zalo" href="https://zalo.me/0359950588" target="_blank" rel="noopener" data-en="Zalo here" data-zh="Zalo 点此" data-vi="nhắn Zalo tại đây">Zalo here</a><span class="chi-viet" data-en=" or " data-zh=" 或 " data-vi=" hoặc "> or </span><a id="p-wa" href="https://wa.me/84359950588" target="_blank" rel="noopener" data-en="WhatsApp here" data-zh="WhatsApp 点此" data-vi="WhatsApp tại đây">WhatsApp here</a>.</p>
+      <p class="pop-loi"><span class="chi-viet" data-en="We will message you on WhatsApp to confirm your fitting shortly." data-zh="我们会很快通过 WhatsApp 与您确认预约。" data-vi="Dolinhanh sẽ nhắn Zalo xác nhận lịch cho quý khách trong ít phút ạ.">We will message you on WhatsApp to confirm your fitting shortly.</span><span class="chi-ngoai" data-en="WhatsApp is opening with your booking message ready — just tap Send." data-zh="WhatsApp 正在打开，预约信息已备好，点击发送即可。" data-vi="WhatsApp đang mở với tin đặt lịch soạn sẵn, quý khách chỉ cần bấm Gửi nhé.">WhatsApp is opening with your booking message ready — just tap Send.</span> <a class="chi-ngoai" id="p-wa" href="https://wa.me/84359950588" target="_blank" rel="noopener" data-en="Open WhatsApp" data-zh="打开 WhatsApp" data-vi="Mở WhatsApp">Open WhatsApp</a></p>
       <div class="nut-hang pop-phu">
         <a class="btn chi-ngoai" id="p-gia-ngoai" href="collection.html" target="_blank" rel="noopener" style="margin-top:0" hidden data-en="See each gown&#39;s price" data-zh="查看每款婚纱价格" data-vi="Xem giá từng mẫu váy">See each gown's price</a>
       </div>
       <div class="pop-qua-xong">
         <span class="eyebrow" data-en="Gifts for the bride" data-zh="献给新娘的礼物" data-vi="Quà tặng cô dâu">Gifts for the bride</span>
-        <p data-en="While you wait for our reply, two gifts are already yours — free:" data-zh="在等待我们来电的同时，两份免费礼物已为你备好：" data-vi="Trong lúc chờ Dolinhanh nhắn lại, quý khách nhận luôn hai món quà miễn phí:">While you wait for our reply, two gifts are already yours — free:</p>
+        <p data-en="While you wait for our reply, two gifts are already yours — free:" data-zh="在等待我们来电的同时，两份免费礼物已为你备好：" data-vi="Trong lúc chờ Dolinhanh nhắn Zalo, quý khách nhận luôn hai món quà miễn phí:">While you wait for our reply, two gifts are already yours — free:</p>
         <div class="nut-hang">
           <a class="btn" id="p-qua-thiep" href="https://script.google.com/macros/s/AKfycbwVWHJMBZFw6XX7t2Haqs9AT1UTgPmdKUHLzm69Si_h7-ylKNd7HsfcwUQeI4AL-uiLVw/exec" target="_blank" rel="noopener" style="margin-top:0" data-en="Make my online invitation" data-zh="制作我的电子请柬" data-vi="Làm thiệp cưới online">Make my online invitation</a>
         </div>
@@ -5081,7 +5081,7 @@ setLang(saved);
       + "Ngày đặt hẹn: "+ngayVN(d.ngayHen)+"\nGiờ đặt hẹn: "+d.gioHen+"\n"
       + "Showroom: "+d.coSo+"\nMuốn nhận bảng giá: "+(muonGia?"CÓ":"không")
       + (nen.dataset.ms ? "\nMẫu váy quan tâm: "+nen.dataset.ms : "");
-    /* Zalo 04/11/2026: chỉ khách web DLA — báo về Zalo chị + tự mở Zalo shop */ if(/^(www\.)?dolinhanhbridal\.com$/.test(location.hostname)){try{var zb=new URLSearchParams();zb.append("loai","hen");zb.append("tin",tin);fetch("/dla-zalo-7k2q/bao.php",{method:"POST",body:zb}).catch(function(){});if((document.documentElement.lang||"vi").toLowerCase().indexOf("vi")===0){try{navigator.clipboard.writeText(tin)}catch(e){}window.open("https://zalo.me/0359950588","_blank");}}catch(e){}}
+    /* Zalo 04/11/2026: chỉ khách web DLA — báo về Zalo chị + tự mở Zalo shop */ if(/^(www\.)?dolinhanhbridal\.com$/.test(location.hostname)){try{var zb=new URLSearchParams();zb.append("loai","hen");zb.append("tin",tin);fetch("/dla-zalo-7k2q/bao.php",{method:"POST",body:zb}).catch(function(){});}catch(e){}}
     fetch(MAIL_URL+"?hoi="+encodeURIComponent(tin)+"&em="+encodeURIComponent(d.sdt),{mode:"no-cors"}).catch(function(){});
     try{ navigator.clipboard.writeText(tin); }catch(e){}
     var ng=document.getElementById("p-gia");
@@ -5089,7 +5089,7 @@ setLang(saved);
     /* V126: khách nước ngoài — xem giá bán USD ở Bộ sưu tập + WhatsApp soạn sẵn tin tiếng Anh */
     var ngN=document.getElementById("p-gia-ngoai"); if(ngN && muonGia && document.documentElement.classList.contains("vwg")) ngN.hidden=false;
     var waTin="Hi Dolinhanh Bridal, I have just booked a fitting on your website.\nName: "+d.ten+"\nPhone: "+d.sdt+"\nWedding date: "+(ngayVN(d.ngayTiec)||"-")+"\nFitting: "+ngayVN(d.ngayHen)+" "+d.gioHen+"\nShowroom: "+d.coSo;
-    var wa=document.getElementById("p-wa"); if(wa) wa.href="https://wa.me/84359950588?text="+encodeURIComponent(waTin);
+    var wa=document.getElementById("p-wa"); if(wa) wa.href="https://wa.me/84359950588?text="+encodeURIComponent(waTin); if(wa){if(document.documentElement.classList.contains("co-gia")){try{window.open(wa.href,"_blank")}catch(e){}}}
     setTimeout(function(){ fm.style.display="none"; document.getElementById("popXong").classList.add("hien"); }, 700);
   });
 })();
