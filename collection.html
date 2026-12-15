@@ -640,14 +640,15 @@ src="https://www.facebook.com/tr?id=1358640082651240&ev=PageView&noscript=1"
   .vl figcaption{bottom:34px}
   /* clip váy phía sau ảnh mẫu (05/11/2026) */
   .vl .sl.sl-clip{position:relative;overflow:hidden;background-position:50% 22%}
-  .sl-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;pointer-events:none}
+  .sl-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;pointer-events:none;opacity:0;transition:opacity .5s ease}
+  .sl-clip video.co-hinh,.pt-clip.co-hinh{opacity:1 !important}
   .clip-dau{position:absolute;top:10px;right:10px;z-index:4;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;
     border-color:transparent transparent transparent rgba(255,255,255,.95);filter:drop-shadow(0 1px 3px rgba(0,0,0,.5));pointer-events:none;transition:opacity .3s ease}
   figure.dang-clip .clip-dau{opacity:0}
   .vl .sl-cham button.cham-clip{width:0;height:0;border-radius:0;background:none;border-style:solid;border-width:4px 0 4px 7px;
     border-color:transparent transparent transparent rgba(255,255,255,.6)}
   .vl .sl-cham button.cham-clip[aria-current="true"]{background:none;border-left-color:#fff}
-  .pt-clip{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+  .pt-clip{display:block;position:absolute;opacity:0;transition:opacity .5s ease;object-fit:cover}
 
   /* ── Phóng to ảnh váy: bấm ảnh → xem to cả màn hình (V79) ── */
   .vl figure{cursor:zoom-in}
@@ -4867,6 +4868,11 @@ setLang(saved);
   });
 
   /* clip váy phía sau ảnh mẫu (05/11/2026): vuốt sang, hoặc rê chuột trên máy tính, là chạy; tắt tiếng, lặp; clip chỉ tải khi tới lượt */
+  /* 15/12/2026: ảnh bìa nằm dưới, clip có hình rồi mới hiện dần — hết chớp lúc mở */
+  function clipCho(v,khop){ v.classList.remove("co-hinh"); var u=v.getAttribute("src"), xong=false;
+    function ra(){ if(xong||v.getAttribute("src")!==u) return; xong=true; if(khop) khop(); v.classList.add("co-hinh"); }
+    if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(function(){ requestAnimationFrame(ra); });
+    v.addEventListener("timeupdate",function f(){ if(v.currentTime>0){ v.removeEventListener("timeupdate",f); ra(); } }); }
   function clipPhat(v){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
   var clipQuan=("IntersectionObserver" in window)?new IntersectionObserver(function(es){ es.forEach(function(e){
     var v=e.target.querySelector(".sl-clip video"); if(!v) return;
@@ -4877,7 +4883,7 @@ setLang(saved);
     var v=s.querySelector("video");
     if(!v){ v=document.createElement("video"); v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.preload="auto";
       v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("webkit-playsinline",""); v.setAttribute("disablepictureinpicture","");
-      v.src=c; s.appendChild(v); }
+      v.src=c; s.appendChild(v); clipCho(v); }
     clipPhat(v);
   }
   /* lướt ảnh trong từng ô váy */
@@ -4912,13 +4918,15 @@ setLang(saved);
     const kep=v=>Math.min(100,Math.max(0,v));
     const PV=document.createElement("video"); PV.className="pt-clip"; PV.muted=true; PV.loop=true; PV.playsInline=true; PV.controls=false;
     PV.setAttribute("muted",""); PV.setAttribute("playsinline",""); PV.setAttribute("webkit-playsinline",""); PV.style.display="none"; K.appendChild(PV);
-    function clipDung(){ if(PV.getAttribute("src")){ PV.pause(); PV.removeAttribute("src"); PV.load(); } PV.style.display="none"; A.style.display=""; }
+    function khopPV(){ PV.style.left=A.offsetLeft+"px"; PV.style.top=A.offsetTop+"px"; PV.style.width=A.offsetWidth+"px"; PV.style.height=A.offsetHeight+"px"; }
+    A.addEventListener("load",khopPV); window.addEventListener("resize",khopPV);
+    function clipDung(){ if(PV.getAttribute("src")){ PV.pause(); PV.removeAttribute("src"); PV.load(); } PV.classList.remove("co-hinh"); PV.style.display="none"; A.style.display=""; }
     const zoom=()=>PT.classList.contains("zoom");
     function boZoom(){ PT.classList.remove("zoom"); A.style.transformOrigin=""; }
     function hien(j){
       if(!ds.length) return;
       k=(j+ds.length)%ds.length; const it=ds[k]; boZoom();
-      if(it.v){ A.style.display="none"; PV.style.display="block"; PV.poster=it.u; PV.src=it.v; const pp=PV.play(); if(pp&&pp.catch) pp.catch(()=>{}); } else clipDung();
+      if(it.v){ A.style.display=""; PV.classList.remove("co-hinh"); PV.style.display="block"; PV.src=it.v; khopPV(); clipCho(PV,khopPV); const pp=PV.play(); if(pp&&pp.catch) pp.catch(()=>{}); } else clipDung();
       A.style.opacity="0"; A.onload=()=>{ A.style.opacity="1"; }; A.src=it.u; if(A.complete) A.style.opacity="1";
       if(it.l){ const n=new Image(); n.onload=()=>{ if(dangMo && ds[k]===it){ A.onload=null; A.src=it.l; A.style.opacity="1"; } }; n.src=it.l; }
       const nm=it.f.querySelector(".nm"), de=it.f.querySelector(".de");
