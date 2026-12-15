@@ -1,5 +1,5 @@
 /* Ưu đãi US$100 · 7 ngày — CHỈ web riêng vietnamweddinggown.com (chị Linh 17/10/2026; 28/10 đổi 24 giờ → 7 ngày)
-   - Giảm US$100 khi ĐẶT CỌC 30% váy CÓ SẴN trong 7 ngày (không áp dụng may đo). Cọc = 30% × (giá váy − US$100).
+   - Chị 15/12: BỎ cọc 30% → giảm US$100 khi TRẢ ĐỦ MỘT LẦN váy CÓ SẴN trong 7 ngày (không áp dụng may đo). Số chuyển = giá váy − US$100.
    - 7 ngày đếm từ lần đầu khách vào web (localStorage), hết hạn thì không hiện nữa.
    - Mỗi khách 1 MÃ RIÊNG (DLA100-XXXX, lưu localStorage) — kèm trong mọi tin WhatsApp + mail báo chị → nhân viên phân biệt được từng khách.
    - Chị chốt 28/10 "bắt điền ws": thẻ CHƯA hiện mã, khách điền SỐ WHATSAPP → hiện mã + nút Book now, mail báo chị (tiêu đề có "MÃ US$100 · <mã> · WA <số>").
@@ -11,8 +11,8 @@
    - Đóng (hoặc điện thoại cuộn tiếp ~1 màn hình) → nhãn nhỏ trên nút WhatsApp nổi đếm giờ còn lại, bấm mở lại.
    - Nút "Book now" → khung đặt váy (chị chốt 17/10: khách điền thông tin → chuyển khoản thẳng STK, KHÔNG PayPal → nút cuối nhắn WhatsApp):
        B1 khách điền mã váy (sẵn mã trong giỏ) · tên · WhatsApp · email · ngày cưới · quốc gia → mail báo chị (MAIL_URL, như form đặt lịch)
-       B2 tính tiền (giá − 100, cọc 30%) + STK ACB anh Cường (giống trang made-to-measure #pay) → khách CHUYỂN KHOẢN XONG bấm
-          "I've paid · Send receipt on WhatsApp" = tin tiếng Anh "I have transferred my 30% deposit…" có "US$100 OFF – 7 DAYS · code DLA100-XXXX" + "Here is my transfer receipt:" → khách đính kèm ẢNH BILL trong WhatsApp rồi gửi (wa.me không tự gắn ảnh được).
+       B2 tính tiền (giá − 100, trả đủ) + STK ACB anh Cường (giống trang made-to-measure #pay) → khách CHUYỂN KHOẢN XONG bấm
+          "I've paid · Send receipt on WhatsApp" = tin tiếng Anh "I have paid in full…" có "US$100 OFF – 7 DAYS · code DLA100-XXXX" + "Here is my transfer receipt:" → khách đính kèm ẢNH BILL trong WhatsApp rồi gửi (wa.me không tự gắn ảnh được).
           Váy chưa có giá → nút "Send on WhatsApp" hỏi giá trước.
    - Còn hạn thì MỌI link WhatsApp khác (nút nổi, giỏ hàng "Order on WhatsApp", form) cũng tự kèm dòng mã + hạn → nhân viên nhận ra.
    - dung-web-vwg.py chèn file này vào các trang web riêng (trừ made-to-measure). Web chính dolinhanhbridal.com KHÔNG nạp.
@@ -23,7 +23,7 @@
   if(window.__uu100) return; window.__uu100 = 1;
 
   /* 28/10: khoá localStorage mới → mọi khách (cả khách đã hết 24 giờ cũ) được 7 ngày tính lại từ lần vào tới */
-  var HAN = 7 * 864e5, GIAM = 100, COC = 0.3, K_T0 = "vwg-uu7n-t0", K_DONG = "vwg-uu7n-dong", K_MA = "vwg-uu7n-ma", K_WA = "vwg-uu7n-wa";
+  var HAN = 7 * 864e5, GIAM = 100, K_T0 = "vwg-uu7n-t0", K_DONG = "vwg-uu7n-dong", K_MA = "vwg-uu7n-ma", K_WA = "vwg-uu7n-wa";
   var WA = "84359950588", MA = "US$100 OFF – 7 DAYS";
   var MAIL_URL = "https://script.google.com/macros/s/AKfycbwlmpyoY3b-iCmO9ZoVeUhm0wYJb4CrQ6I9ezsadk4UhDx1JS3qAEN7MWNOL_DGgkiV/exec";
   var TK = [["ten", "DO XUAN CUONG"], ["so", "2288888"], ["nh", "ACB – Asia Commercial Bank"], ["swift", "ASCBVNVX"]];
@@ -49,60 +49,60 @@
 
   var CHU = {
     en:{ nhan:"7-day offer", tit:"<em>US$100</em> off your gown",
-         y1:"Book within 7 days", y1p:"30% deposit by bank transfer",
+         y1:"Book within 7 days", y1p:"pay in full by bank transfer",
          y2:"Ready-to-wear gowns", y2p:"not for made-to-measure or sample sale",
-         gon:"<b>30% deposit within 7 days</b> · <i>ready-to-wear only</i>",
+         gon:"<b>Pay in full within 7 days</b> · <i>ready-to-wear only</i>",
          con:"Ends in", ngay:"d ", ma:"Your code", nut:"Book now", khoaL:"Your WhatsApp number to get the code", khoaNut:"Get my code", khoaLoi:"Please enter your WhatsApp number with country code.", waMa:"Send my code on WhatsApp", the:"US$100 off", dong:"Close",
-         dEb:"US$100 off · ends in", dTit:"Book your gown", b1:"Your details", b2:"Deposit",
+         dEb:"US$100 off · ends in", dTit:"Book your gown", b1:"Your details", b2:"Payment",
          fMs:"Gown code *", fMsPh:"e.g. MS 23", fTen:"Your name *", fWa:"WhatsApp number *", fWaPh:"+1 555 123 4567",
          fEm:"Email", fNgay:"Wedding date", fNuoc:"Country", fNuocPh:"e.g. Australia",
          tiep:"Continue", chiSan:"Ready-to-wear gowns only · not for made-to-measure or sample sale",
          thieu:"Please fill in the gown code, your name and WhatsApp number.",
-         saleKo:"Sample sale · No returns or exchanges · US$100 code not applicable", uuDai:"7-day offer", tong:"Total", coc:"Deposit 30%", hoiGia:"price on request", cocHoi:"confirmed on WhatsApp",
+         saleKo:"Sample sale · No returns or exchanges · US$100 code not applicable", uuDai:"7-day offer", tong:"Total to pay", hoiGia:"price on request", cocHoi:"confirmed on WhatsApp",
          ck:"Transfer to our bank in Vietnam", tkTen:"Account name", tkSo:"Account number", tkNh:"Bank", tkSwift:"SWIFT code", tkNd:"Reference",
          chep:"Copy", daChep:"Copied", cach:"Wise · SWIFT transfer · Remitly",
-         c1:"Transfer the 30% deposit", c1p:"within 7 days to keep US$100 off",
+         c1:"Transfer the full amount", c1p:"within 7 days to keep US$100 off",
          c2:"Send the receipt on WhatsApp", c2p:"a photo or screenshot of the transfer",
-         h1:"Send your booking on WhatsApp", h1p:"we confirm the price and deposit",
-         h2:"Then transfer the 30% deposit", h2p:"within 7 days to keep US$100 off",
+         h1:"Send your booking on WhatsApp", h1p:"we confirm the price",
+         h2:"Then transfer the full amount", h2p:"within 7 days to keep US$100 off",
          gui:"Send on WhatsApp", guiDa:"I've paid · Send receipt on WhatsApp",
          nhacBill:"WhatsApp opens with your booking — attach the receipt photo, then send.", sua:"← Edit details" },
     vi:{ nhan:"Ưu đãi 7 ngày", tit:"Giảm <em>US$100</em> cho váy cưới",
-         y1:"Đặt váy trong 7 ngày", y1p:"cọc 30% qua chuyển khoản",
+         y1:"Đặt váy trong 7 ngày", y1p:"trả đủ một lần qua chuyển khoản",
          y2:"Váy có sẵn", y2p:"không áp dụng may đo, sample sale",
-         gon:"<b>Cọc 30% trong 7 ngày</b> · <i>chỉ váy có sẵn</i>",
+         gon:"<b>Trả đủ trong 7 ngày</b> · <i>chỉ váy có sẵn</i>",
          con:"Còn", ngay:" ngày ", ma:"Mã của bạn", nut:"Đặt váy ngay", khoaL:"Nhập số WhatsApp để nhận mã", khoaNut:"Nhận mã", khoaLoi:"Vui lòng nhập số WhatsApp kèm mã quốc gia.", waMa:"Gửi mã qua WhatsApp", the:"Giảm US$100", dong:"Đóng",
-         dEb:"Giảm US$100 · còn", dTit:"Đặt váy", b1:"Thông tin", b2:"Đặt cọc",
+         dEb:"Giảm US$100 · còn", dTit:"Đặt váy", b1:"Thông tin", b2:"Thanh toán",
          fMs:"Mã váy *", fMsPh:"VD: MS 23", fTen:"Họ tên *", fWa:"Số WhatsApp *", fWaPh:"+84 912 345 678",
          fEm:"Email", fNgay:"Ngày cưới", fNuoc:"Quốc gia", fNuocPh:"VD: Úc",
          tiep:"Tiếp tục", chiSan:"Chỉ váy có sẵn · không áp dụng may đo, sample sale",
          thieu:"Vui lòng điền mã váy, họ tên và số WhatsApp.",
-         saleKo:"Sample sale · Không đổi trả · Không dùng mã US$100", uuDai:"Ưu đãi 7 ngày", tong:"Tổng", coc:"Cọc 30%", hoiGia:"giá liên hệ", cocHoi:"báo qua WhatsApp",
+         saleKo:"Sample sale · Không đổi trả · Không dùng mã US$100", uuDai:"Ưu đãi 7 ngày", tong:"Số tiền cần chuyển", hoiGia:"giá liên hệ", cocHoi:"báo qua WhatsApp",
          ck:"Chuyển khoản vào tài khoản ở Việt Nam", tkTen:"Chủ tài khoản", tkSo:"Số tài khoản", tkNh:"Ngân hàng", tkSwift:"Mã SWIFT", tkNd:"Nội dung",
          chep:"Chép", daChep:"Đã chép", cach:"Wise · chuyển khoản SWIFT · Remitly",
-         c1:"Chuyển khoản cọc 30%", c1p:"trong 7 ngày để giữ ưu đãi US$100",
+         c1:"Chuyển khoản đủ số tiền", c1p:"trong 7 ngày để giữ ưu đãi US$100",
          c2:"Gửi bill qua WhatsApp", c2p:"ảnh chụp biên lai chuyển khoản",
-         h1:"Gửi thông tin qua WhatsApp", h1p:"Dolinhanh báo giá và số tiền cọc",
-         h2:"Rồi chuyển khoản cọc 30%", h2p:"trong 7 ngày để giữ ưu đãi US$100",
+         h1:"Gửi thông tin qua WhatsApp", h1p:"Dolinhanh báo lại giá",
+         h2:"Rồi chuyển khoản đủ số tiền", h2p:"trong 7 ngày để giữ ưu đãi US$100",
          gui:"Gửi qua WhatsApp", guiDa:"Đã chuyển khoản · Gửi bill qua WhatsApp",
          nhacBill:"WhatsApp mở sẵn tin đặt váy — đính kèm ảnh bill rồi gửi.", sua:"← Sửa thông tin" },
     zh:{ nhan:"7 天限时优惠", tit:"婚纱立减 <em>US$100</em>",
-         y1:"7 天内预订", y1p:"银行转账支付 30% 定金",
+         y1:"7 天内预订", y1p:"银行转账一次付清",
          y2:"现货婚纱", y2p:"定制婚纱、样品特卖不适用",
-         gon:"<b>7 天内付 30% 定金</b> · <i>仅限现货婚纱</i>",
+         gon:"<b>7 天内一次付清</b> · <i>仅限现货婚纱</i>",
          con:"剩余", ngay:" 天 ", ma:"您的优惠码", nut:"立即预订", khoaL:"输入 WhatsApp 号码领取优惠码", khoaNut:"领取优惠码", khoaLoi:"请输入带国家区号的 WhatsApp 号码。", waMa:"通过 WhatsApp 发送优惠码", the:"立减 US$100", dong:"关闭",
-         dEb:"立减 US$100 · 剩余", dTit:"预订婚纱", b1:"您的信息", b2:"定金",
+         dEb:"立减 US$100 · 剩余", dTit:"预订婚纱", b1:"您的信息", b2:"付款",
          fMs:"婚纱编号 *", fMsPh:"例如 MS 23", fTen:"姓名 *", fWa:"WhatsApp 号码 *", fWaPh:"+86 138 0000 0000",
          fEm:"邮箱", fNgay:"婚礼日期", fNuoc:"国家", fNuocPh:"例如 澳大利亚",
          tiep:"继续", chiSan:"仅限现货婚纱 · 定制、样品特卖不适用",
          thieu:"请填写婚纱编号、姓名和 WhatsApp 号码。",
-         saleKo:"样品特卖 · 不退不换 · 不可使用 US$100 优惠码", uuDai:"7 天优惠", tong:"合计", coc:"定金 30%", hoiGia:"价格请咨询", cocHoi:"WhatsApp 确认",
+         saleKo:"样品特卖 · 不退不换 · 不可使用 US$100 优惠码", uuDai:"7 天优惠", tong:"应付总额", hoiGia:"价格请咨询", cocHoi:"WhatsApp 确认",
          ck:"转账至我们的越南银行账户", tkTen:"账户名", tkSo:"账号", tkNh:"银行", tkSwift:"SWIFT 代码", tkNd:"转账备注",
          chep:"复制", daChep:"已复制", cach:"Wise · SWIFT 转账 · Remitly",
-         c1:"转账支付 30% 定金", c1p:"7 天内完成，保留 US$100 优惠",
+         c1:"转账支付全款", c1p:"7 天内完成，保留 US$100 优惠",
          c2:"通过 WhatsApp 发送转账凭证", c2p:"转账截图或照片",
-         h1:"通过 WhatsApp 发送预订信息", h1p:"我们确认价格和定金",
-         h2:"然后转账支付 30% 定金", h2p:"7 天内完成，保留 US$100 优惠",
+         h1:"通过 WhatsApp 发送预订信息", h1p:"我们确认价格",
+         h2:"然后转账支付全款", h2p:"7 天内完成，保留 US$100 优惠",
          gui:"通过 WhatsApp 发送", guiDa:"已转账 · WhatsApp 发送凭证",
          nhacBill:"WhatsApp 将打开预订信息 — 附上转账凭证照片后发送。", sua:"← 修改信息" }
   };
@@ -236,7 +236,7 @@
   nhan.type = "button"; nhan.className = "uu-nhan"; nhan.hidden = true;
   nhan.innerHTML = ICON_TAG + '<span class="uu-nhan-chu"></span><span class="uu-nhan-gio"></span>';
 
-  /* ── khung đặt váy: B1 thông tin → B2 cọc + STK → WhatsApp ── */
+  /* ── khung đặt váy: B1 thông tin → B2 trả đủ + STK → WhatsApp ── */
   var nen = document.createElement("div");
   nen.className = "uu-nen"; nen.hidden = true;
   var dongTk = TK.map(function(x){ return '<div><dt class="uu-tk-' + x[0] + '"></dt><dd>' + x[1] + '</dd><button type="button" class="uu-chep"></button></div>'; }).join("") +
@@ -355,7 +355,7 @@
     var tong = ds.reduce(function(s, x){ return s + x.gia; }, 0);
     var thuong = ds.filter(function(x){ return !x.sale; }), giam = thuong.length ? (du ? Math.min(GIAM, thuong.reduce(function(s, x){ return s + x.gia; }, 0)) : GIAM) : 0;
     var sau = Math.max(0, tong - giam);
-    return { ds:ds, du:du, tong:tong, giam:giam, coSale:ds.some(function(x){ return x.sale; }), sau:sau, coc:du ? Math.round(sau * COC) : 0 };
+    return { ds:ds, du:du, tong:tong, giam:giam, coSale:ds.some(function(x){ return x.sale; }), sau:sau };
   }
   function thongTin(){ var f = d(".uu-buoc1"); return { ten:f.ten.value.trim(), wa:f.wa.value.trim(), em:f.em.value.trim(), ngay:f.ngay.value, nuoc:f.nuoc.value.trim() }; }
 
@@ -364,32 +364,31 @@
     t.ds.forEach(function(x){ h += '<div><span>' + x.ms + '</span><span>' + (x.gia ? tien(x.gia) : k.hoiGia) + '</span></div>'; });
     if(t.giam) h += '<div class="tru"><span>' + k.uuDai + ' · ' + MA_KH + '</span><span>−' + tien(t.giam) + '</span></div>';
     if(t.coSale) h += '<div class="tru"><span>' + k.saleKo + '</span><span></span></div>';
-    if(t.du) h += '<div class="tong"><span>' + k.tong + '</span><span>' + tien(t.sau) + '</span></div>' +
-                  '<div class="coc"><span>' + k.coc + '</span><span>' + tien(t.coc) + '</span></div>';
-    else h += '<div class="tong coc"><span>' + k.coc + '</span><span>' + k.cocHoi + '</span></div>';
+    if(t.du) h += '<div class="tong coc"><span>' + k.tong + '</span><span>' + tien(t.sau) + '</span></div>';
+    else h += '<div class="tong coc"><span>' + k.tong + '</span><span>' + k.cocHoi + '</span></div>';
     d(".uu-bang").innerHTML = h;
     /* có giá → khách chuyển khoản trước rồi báo WhatsApp (chị 17/10: "khách ck xong thì báo luôn ws"); chưa có giá → nhắn WhatsApp hỏi giá trước */
     ghi(d(".uu-c1"), t.du ? k.c1 : k.h1); ghi(d(".uu-c1p"), t.du ? k.c1p : k.h1p);
     ghi(d(".uu-c2"), t.du ? k.c2 : k.h2); ghi(d(".uu-c2p"), t.du ? k.c2p : k.h2p);
     ghi(d(".uu-gui span"), t.du ? k.guiDa : k.gui);
     ghi(d(".uu-nhac-bill"), k.nhacBill); d(".uu-nhac-bill").hidden = !t.du;  /* chị 17/10: "gửi bill đó vào ws" */
-    d(".uu-nd").textContent = (tt.ten || "Name") + " Deposit";
+    d(".uu-nd").textContent = tt.ten || "Your name";
     d(".uu-gui").href = linkGui();
   }
   function tinGui(){
     var t = tinh(), tt = thongTin(), L = [];
     var vOffer = t.giam ? " with the offer " + dongMa() : " (sample sale)";
-    if(t.du) L.push("Hi Dolinhanh Bridal, I have transferred my 30% deposit" + vOffer + ".");
+    if(t.du) L.push("Hi Dolinhanh Bridal, I have paid in full" + vOffer + ".");
     else L.push("Hi Dolinhanh Bridal, I'd like to book" + vOffer + ".");
     L.push("Gown: " + t.ds.map(function(x){ return x.ms + (x.gia ? " (" + tien(x.gia) + (x.sale ? ", sample sale" : "") + ")" : ""); }).join(", "));
-    if(t.du){ L.push((t.giam ? "Total after US$" + t.giam + " off: " : "Total: ") + tien(t.sau)); L.push("Deposit paid (30%): " + tien(t.coc)); }
-    else L.push("Please confirm the price and my 30% deposit.");
+    if(t.du){ L.push((t.giam ? "Total after US$" + t.giam + " off: " : "Total: ") + tien(t.sau)); L.push("Paid in full: " + tien(t.sau)); }
+    else L.push("Please confirm the price.");
     if(t.coSale) L.push("Sample sale gowns: final sale, no returns or exchanges.");
     L.push("Name: " + tt.ten); L.push("WhatsApp: " + tt.wa);
     if(tt.em) L.push("Email: " + tt.em);
     if(tt.ngay) L.push("Wedding date: " + ngayDep(tt.ngay));
     if(tt.nuoc) L.push("Country: " + tt.nuoc);
-    L.push(t.du ? "Here is my transfer receipt:" : "I will transfer the deposit once you confirm.");
+    L.push(t.du ? "Here is my transfer receipt:" : "I will transfer the full amount once you confirm.");
     return L.join("\n");
   }
   function linkGui(){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(tinGui()); }
@@ -400,7 +399,7 @@
     var tin = (t.giam ? "ĐẶT VÁY ƯU ĐÃI US$100 · 7 NGÀY" : "ĐẶT VÁY SAMPLE SALE") + " (vietnamweddinggown.com)\n"
       + (t.giam ? "Mã khách: " + MA_KH + "\n" : "")
       + "Váy: " + t.ds.map(function(x){ return x.ms + (x.gia ? " (" + tien(x.gia) + (x.sale ? ", sample sale" : "") + ")" : " (chưa có giá)"); }).join(", ") + "\n"
-      + (t.du ? "Sau giảm: " + tien(t.sau) + " · Cọc 30%: " + tien(t.coc) + "\n" : "Cọc 30%: nhân viên báo khách\n")
+      + (t.du ? "Sau giảm: " + tien(t.sau) + " · Trả đủ một lần\n" : "Trả đủ một lần, nhân viên báo giá khách\n")
       + "Tên: " + tt.ten + "\nWhatsApp: " + tt.wa + "\nEmail: " + (tt.em || "-") + "\nNgày cưới: " + (ngayDep(tt.ngay, 1) || "-") + "\nQuốc gia: " + (tt.nuoc || "-") + "\n"
       + (t.giam ? "Hạn ưu đãi: " + hanVN().replace(" Vietnam time", " (giờ VN)") + " · vào web lần đầu " + vaoLanDau() + "\n" : "")
       + "(Khách vừa điền form trên web — chờ khách nhắn WhatsApp + gửi biên lai)";
